@@ -145,3 +145,5 @@ are not represented as connected.
   with real browser UI flow, duplicate/concurrency, failure, missing metric,
   expiration/permission and cap scenarios. No real Meta credentials, pages,
   posts, ads or API calls used during automated qualification.
+
+V5 live version: `7dba2783-6ffb-4636-80e7-a781721c3c7a`, 100% of traffic; 14 asset bytes and MIME types, CSP, original namespace/configuration, unauthenticated and cross-origin rejection confirmed. No real social account connected by operator and no post or live Meta API test sent. Real qualification requires Bright to connect his own Page through the protected Publishing UI.

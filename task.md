@@ -38,6 +38,6 @@
 - [x] Native scheduled text/link publish and publish-now, explicit approval, durable duplicate guard, bounded daily attempts, no ambiguous retries, Meta status readback.
 - [x] Real Graph API insights adapter with recent posts, null-safe metrics, 15-minute cache; automatic read on opening publishing page, no cron or ads.
 - [x] Native SQLite/workerd simulated provider checks and real 390px browser approved draft → publish → verified local status & insights; widths 320/390/1024/1440.
-- [ ] Deploy on existing Content OS Worker after regression and asset verification; no real posts or Meta requests without owner connection.
+- [x] V5 deployed to existing Worker version 7dba2783-6ffb-4636-80e7-a781721c3c7a, 100%: all 14 exact assets, correct MIME/CSP, authenticated API denial, original owner/config/namespace and no schedules confirmed. No real Meta requests or posts.
 - [ ] Bright connects a managed Facebook Page to qualify real access and approves first actual post.
 - [ ] Instagram professional media pipeline, other channel adapters and deeper attribution analytics after Meta connection is qualified.
