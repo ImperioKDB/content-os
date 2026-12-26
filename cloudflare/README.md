@@ -63,3 +63,28 @@ secrets only via authorized operator session, keep them server-side, and never
 commit a populated copy. Preserve existing DO namespaces and secret bindings on
 updates; the v1 migration is **first deployment only**. Inspect current
 version and use current asset manifest. Never redeploy another Worker.
+
+## Self-service recovery (V4)
+- Existing owners can enroll from Settings → Manage recovery using their
+  current passphrase. Generate a 256-bit random code in the browser, save it
+  privately, check the confirmation box, then activate. Only a keyed hash is
+  stored; no plaintext code, passphrase or reset link is stored in the app.
+- Forgot passphrase opens the recovery page without closing the composer.
+  Enter the saved code and a different passphrase, generate and save a
+  replacement code, then reset. Credential and recovery hash replacement are
+  atomic. Older codes and sessions stop working, and daily AI usage is not
+  reset. Recovery is possible only after enrollment; if both credentials are
+  lost, contact the authorized operator.
+- Failed credential attempts are limited per hashed network scope and
+  15-minute UTC window; password login and enrollment share a guard. Recovery
+  has an independent guard. Recovery does not invoke Workers AI or send email.
+- Adds only two tables inside the existing SQLite object via CREATE TABLE IF
+  NOT EXISTS; no Durable Object migration, namespace or binding changes.
+  Existing owner hash, quota, canaries and local drafts are preserved.
+  **Do not roll back to the older authentication code after recovery is
+  activated:** it does not bind cookies to the recovery generation. Fix
+  forward with credential-generation validation intact.
+- Browser test uses native local workerd/SQLite, mocked AI, a synthetic
+  password/code and a real Chromium session. No live account writes.
+  Run `CHROMIUM_PATH=/path/to/chromium node cloudflare/browser-test.mjs`
+  with optional Playwright dependency installed alongside Miniflare/esbuild.

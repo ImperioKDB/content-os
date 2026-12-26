@@ -145,3 +145,15 @@ button.stat:hover{background:#2c2337;border-color:var(--violet)}
 @media(max-width:350px){.topbar .primary{font-size:.76rem;padding:.5rem}.mobile-logo{font-size:1.15rem}.mobile-logo .mark{width:23px;height:23px}.mobile-settings{width:36px}.hero-card h2{font-size:2.25rem}.stat-label{font-size:.75rem}}
 @media(max-width:760px){main{padding-top:21px}.intro h1{font-size:2rem}.intro .goal-button{min-height:34px}.pipeline-stats .stat{padding:10px 11px}.pipeline-stats .stat strong{font-size:2rem;margin-top:6px}.pipeline-stats .stat small{font-size:.74rem}.hero-card h2{font-size:2.48rem}}
 .claim-shell{max-width:560px;padding:44px 20px}.claim-shell .wordmark{margin-bottom:25px}.claim-card{padding:26px;display:grid;gap:17px}.claim-card h1{font-size:2.6rem}.claim-card p{line-height:1.6}.claim-card form{margin-top:7px}.claim-card a{font-size:.9rem}.claim-card [hidden]{display:none!important}
+
+/* Recovery: explicit save step, no secret in browser storage or URL. */
+.recovery-shell .recovery-switch{display:grid;grid-template-columns:1fr 1fr}
+.recovery-shell .recovery-switch button{min-height:44px}
+.recovery-box{border:1px solid var(--line,#d5d0ce);padding:16px;border-radius:12px;display:grid;gap:12px;margin:18px 0}
+.recovery-box h2{font-size:1.1rem}.recovery-box p{font-size:.88rem}
+.recovery-box #new-code{width:100%;font-family:ui-monospace,monospace;font-size:.8rem;margin:8px 0}
+.recovery-check{display:flex;align-items:flex-start;gap:10px;line-height:1.5;margin-top:12px;font-size:.85rem}
+.recovery-check input{width:18px;height:18px;flex:0 0 18px;margin-top:2px}
+.recovery-shell button:disabled{opacity:.5;cursor:not-allowed}
+.recovery-link{display:inline-block;margin-top:10px;font-size:.9rem;text-decoration:underline}
+@media(max-width:400px){.recovery-shell{padding:24px 12px}.recovery-shell .claim-card{padding:18px}.recovery-shell .claim-card h1{font-size:2rem}.recovery-shell .recovery-switch button{font-size:.77rem;padding:8px}}

@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#201a2a"><title>Account recovery | Content OS</title><link rel="stylesheet" href="/styles.css"></head>
+<body><main class="claim-shell recovery-shell"><div class="wordmark"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><div>content<span class="accent">.</span>os<small>IMPERIO LABS / STUDIO</small></div></div>
+<section class="panel panel-pad claim-card">
+<div class="eyebrow">ACCOUNT SECURITY</div><h1 id="heading">Keep access to your studio.</h1>
+<p id="intro">Set up a private recovery code while you know your passphrase. You can reset access with the code later, without an email or a paid service.</p>
+<div class="row recovery-switch"><button type="button" class="secondary" id="enroll-mode" aria-pressed="true">Set up recovery</button><button type="button" class="ghost" id="reset-mode" aria-pressed="false">Forgot passphrase?</button></div>
+<form id="recovery-form">
+<div class="field" id="old-code-field" hidden><label for="old-code">Your saved recovery code</label><input id="old-code" name="code" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="43"></div>
+<div class="field"><label id="key-label" for="recovery-key">Current AI passphrase</label><input id="recovery-key" name="key" type="password" autocomplete="current-password" minlength="18" maxlength="300" required></div>
+<div class="field" id="confirm-field" hidden><label for="confirm-key">Confirm new passphrase</label><input id="confirm-key" name="confirm" type="password" minlength="18" maxlength="300" autocomplete="new-password"></div>
+<div class="recovery-box"><h2>Save a new recovery code</h2><p>This code is as sensitive as your passphrase. Keep it in a password manager or somewhere private and offline. Never send it in a message.</p><button class="secondary" id="create-code" type="button">Create recovery code</button>
+<div id="code-panel" hidden><label for="new-code">Recovery code (43 characters)</label><input id="new-code" type="text" readonly spellcheck="false" autocomplete="off"><div class="row"><button type="button" class="secondary small" id="copy-code">Copy code</button><button type="button" class="ghost small" id="download-code">Download code</button></div><label class="recovery-check"><input type="checkbox" id="saved-code" required> I saved this new code somewhere safe.</label></div></div>
+<button class="primary full-width" id="submit-recovery" type="submit" disabled>Activate recovery code</button>
+</form><p class="notice" role="status" id="recovery-feedback" hidden></p><p id="success-note" hidden><a href="/">Return to your workspace →</a> If you opened this in another tab, you can return to that tab now.</p><a href="/">Back to Content OS</a>
+</section></main><script type="module" src="/recovery.mjs"></script></body></html>

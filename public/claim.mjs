@@ -11,6 +11,6 @@ form.addEventListener("submit",async event=>{
  try{
   const r=await fetch("/api/claim",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify({token,key}),signal:AbortSignal.timeout(12000)});
   const x=await r.json();if(!r.ok||!x.authenticated)throw Error(x.error||"Setup failed.");
-  form.reset();form.hidden=true;show("AI drafting is unlocked. Open the workspace to create a draft.");setTimeout(()=>location.replace("/"),900);
+  form.reset();form.hidden=true;show("AI drafting is unlocked. Save a recovery code next.");setTimeout(()=>location.replace("/recovery.html"),900);
  }catch(e){show(e.message||"Setup unavailable. Try again.")}finally{btn.disabled=false}
 });
