@@ -16,3 +16,10 @@
 - [x] Better hierarchy, real calendar count chart, filterable pipeline metrics, content list, mobile settings, and responsive composer; no changes to storage or provider authorization.
 - [x] Desktop and mobile Chromium qualification at 1440, 1024, 390, 320px; save/reload, filters, calendar, brands, analytics, settings and unavailable AI fallback.
 - [ ] Real AI activation remains pending dedicated free-tier configuration.
+
+## Cloudflare release
+- [x] Workers Free preflight: 12 Workers, about 34,310 requests and 2,274 AI neurons used before release.
+- [x] Isolated asset-first Worker and SQLite quota/owner Durable Object deployed; no schedules or DNS changes.
+- [x] 25 Node unit tests, syntax checks, local native SQLite/runtime qualification, live exact assets and unauthenticated API denial.
+- [x] Two real, fixed synthetic Gemma 4 generations returned HTTP 200; no publishing.
+- [ ] Bright uses private one-time setup link and optionally imports Vercel backup.
