@@ -14,3 +14,5 @@ form.addEventListener("submit",async event=>{
   form.reset();form.hidden=true;show("AI drafting is unlocked. Save a recovery code next.");setTimeout(()=>location.replace("/recovery.html"),900);
  }catch(e){show(e.message||"Setup unavailable. Try again.")}finally{btn.disabled=false}
 });
+
+// Content OS V4 asset release

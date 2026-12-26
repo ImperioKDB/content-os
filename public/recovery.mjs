@@ -47,3 +47,5 @@ form.addEventListener("submit",async e=>{
  finally{busy=false;update()}
 });
 setMode(new URLSearchParams(location.search).get("mode")==="reset"?"reset":"enroll");
+
+// Content OS V4 asset release

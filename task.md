@@ -22,12 +22,12 @@
 - [x] Isolated asset-first Worker and SQLite quota/owner Durable Object deployed; no schedules or DNS changes.
 - [x] 25 Node unit tests, syntax checks, local native SQLite/runtime qualification, live exact assets and unauthenticated API denial.
 - [x] Two real, fixed synthetic Gemma 4 generations returned HTTP 200; no publishing.
-- [ ] Bright uses private one-time setup link and optionally imports Vercel backup.
+- [x] Production owner setup verified; any Vercel backup import is optional.
 
 ## V4 — Recovery and daily workflow
 - [x] Existing setup confirmed from the read-only production session status.
 - [x] Local self-service recovery enrollment, atomic credential/code rotation, one-time recovery codes, previous session revocation, real per-network rate limit and quota preservation.
 - [x] Settings recovery and sign-out, composer forgot-passphrase link, current AI allowance and zero-allowance fallback.
 - [x] 25 Node tests, native DO claim/recovery races, replay and quota checks, real Chromium mobile daily workflow (mocked AI) and four recovery widths.
-- [ ] Release isolated Worker code/assets without resetting account, quota or secret bindings; no real password changes or inference tests.
+- [x] Released to isolated existing Worker version b8bd0cd2-a401-4c27-bd21-a37e66d18530; 12 exact live assets with correct MIME and CSP, 100% traffic, existing namespace/bindings and account setup preserved. Three cross-origin requests denied; no live password changes or inference tests.
 - [ ] Owner saves recovery code privately while current passphrase is known.

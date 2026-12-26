@@ -88,3 +88,5 @@ version and use current asset manifest. Never redeploy another Worker.
   password/code and a real Chromium session. No live account writes.
   Run `CHROMIUM_PATH=/path/to/chromium node cloudflare/browser-test.mjs`
   with optional Playwright dependency installed alongside Miniflare/esbuild.
+
+V4 live Worker version: `b8bd0cd2-a401-4c27-bd21-a37e66d18530`, 100% traffic; production verified configured owner, all 12 asset bytes and MIME types, CSP, cross-origin denial, unchanged namespace and bindings, and no schedules. Asset upload parts must use the actual MIME (JavaScript, HTML, CSS, fonts or text); verify decoded response content types as well as bytes. No production credential change or AI call was made.

@@ -157,3 +157,5 @@ button.stat:hover{background:#2c2337;border-color:var(--violet)}
 .recovery-shell button:disabled{opacity:.5;cursor:not-allowed}
 .recovery-link{display:inline-block;margin-top:10px;font-size:.9rem;text-decoration:underline}
 @media(max-width:400px){.recovery-shell{padding:24px 12px}.recovery-shell .claim-card{padding:18px}.recovery-shell .claim-card h1{font-size:2rem}.recovery-shell .recovery-switch button{font-size:.77rem;padding:8px}}
+
+/* Content OS V4 asset release */
