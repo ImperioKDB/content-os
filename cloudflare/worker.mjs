@@ -2,6 +2,7 @@ import { DurableObject } from "cloudflare:workers";
 import { createHash, createHmac } from "node:crypto";
 import { json, sameOrigin, safeEqual, signSession, validSession, cookie, readBody } from "../server/security.mjs";
 import { normalizeInput, generationRequest, validateDrafts } from "../server/ai-provider.mjs";
+import { SocialStore, handleSocial } from "../server/social.mjs";
 
 const MODEL = "@cf/google/gemma-4-26b-a4b-it";
 const LIMIT = 8;
@@ -27,6 +28,7 @@ const err = (error, status, code) => json({error,code}, status);
 export class ContentQuota extends DurableObject {
  constructor(ctx,env){
   super(ctx,env);
+  this.social=new SocialStore(ctx,()=>this.getCredential());
   ctx.blockConcurrencyWhile(async () => {
    ctx.storage.sql.exec("CREATE TABLE IF NOT EXISTS owner (id INTEGER PRIMARY KEY CHECK(id=1), hash TEXT NOT NULL)");
    ctx.storage.sql.exec("CREATE TABLE IF NOT EXISTS quota (day TEXT PRIMARY KEY, count INTEGER NOT NULL CHECK(count>=0 AND count<=8))");
@@ -34,8 +36,18 @@ export class ContentQuota extends DurableObject {
    ctx.storage.sql.exec("CREATE TABLE IF NOT EXISTS recovery (id INTEGER PRIMARY KEY CHECK(id=1), hash TEXT NOT NULL)");
    ctx.storage.sql.exec("CREATE TABLE IF NOT EXISTS login_guard (bucket INTEGER PRIMARY KEY, count INTEGER NOT NULL)");
    ctx.storage.sql.exec("CREATE TABLE IF NOT EXISTS auth_guard (scope TEXT NOT NULL, bucket INTEGER NOT NULL, count INTEGER NOT NULL, PRIMARY KEY(scope,bucket))");
+   this.social.init();
   });
  }
+ socialList(...args){return this.social.list(...args)}
+ socialSave(...args){return this.social.save(...args)}
+ socialDisconnect(...args){return this.social.disconnect(...args)}
+ socialReserve(...args){return this.social.reserve(...args)}
+ socialFinish(...args){return this.social.finish(...args)}
+ socialReadJob(...args){return this.social.readJob(...args)}
+ socialUpdateJob(...args){return this.social.updateJob(...args)}
+ socialReadAccount(...args){return this.social.readAccount(...args)}
+ socialCache(...args){return this.social.cache(...args)}
  guarded(scope,bucket,operation){
   return this.ctx.storage.transactionSync(()=>{
    const sql=this.ctx.storage.sql;
@@ -136,9 +148,9 @@ const FIXTURES={
  1:{brand:"bright",title:"A fictional founder's first design lesson",template:"founder",notes:"A synthetic example: the designer simplified a cluttered menu. No statistics, claims about real people, or published result.",channels:["linkedin","instagram"]},
  2:{brand:"scholars",title:"Synthetic sample scholarship",template:"scholarship",notes:"Fictional QA data only; do not publish.",channels:["whatsapp","nacos","instagram"],link:"https://www.scholars.com.ng/scholarship/synthetic-qa-not-a-listing",official:"https://example.org/synthetic-test",details:{category:"Test category",eligibility:"Test students only",benefits:"Test benefit",deadline:"January 1st, 2099"}}
 };
-async function handler(req,env){
+export async function handler(req,env,fetcher=fetch){
  const url=new URL(req.url),path=url.pathname;
- if(!["/api/session","/api/ai","/api/claim","/api/canary","/api/recovery/enroll","/api/recovery/reset"].includes(path))return path.startsWith("/api/")?err("Not found.",404,"not_found"):new Response("Not found.",{status:404});
+ if(!["/api/session","/api/ai","/api/claim","/api/canary","/api/recovery/enroll","/api/recovery/reset","/api/social","/api/social/connect","/api/social/disconnect","/api/social/publish","/api/social/refresh","/api/social/analytics"].includes(path))return path.startsWith("/api/")?err("Not found.",404,"not_found"):new Response("Not found.",{status:404});
  try{
   if(!envReady(env))return path==="/api/session"&&req.method==="GET"?json({configured:false,enabled:false,authenticated:false,model:MODEL,provider:"Cloudflare Workers AI",dailyLimit:LIMIT}):err("AI not configured.",503,"not_configured");
   const db=stub(env);
@@ -155,6 +167,11 @@ async function handler(req,env){
   if(path==="/api/session"&&req.method==="GET"){
    const owner=await db.getCredential(),authenticated=!!owner&&validSession(req,authEnv(owner,env));
    return json({configured:!!owner,enabled:!!owner,authenticated,model:MODEL,provider:"Cloudflare Workers AI",dailyLimit:LIMIT,setupRequired:!owner,...(authenticated?{recoveryReady:!!owner.recovery,remaining:await db.remaining(day())}:{})});
+  }
+  if(path.startsWith("/api/social")){
+   if(req.method!=="GET"&&!sameOrigin(req))return forbidden();
+   const owner=await db.getCredential();if(!owner||!validSession(req,authEnv(owner,env)))return err("Unlock Content OS first.",401,"auth_required");
+   return await handleSocial(req,env,db,owner,fetcher);
   }
   if(!sameOrigin(req))return forbidden();
   if(path==="/api/claim"){
@@ -202,4 +219,4 @@ async function handler(req,env){
   return await generate(env,normalized,input,used);
  }catch{return err("Content OS AI is temporarily unavailable. Local templates still work.",503,"unavailable")}
 }
-export default {fetch:handler};
+export default {fetch(req,env){return handler(req,env)}};

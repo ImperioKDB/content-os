@@ -90,3 +90,58 @@ version and use current asset manifest. Never redeploy another Worker.
   with optional Playwright dependency installed alongside Miniflare/esbuild.
 
 V4 live Worker version: `b8bd0cd2-a401-4c27-bd21-a37e66d18530`, 100% traffic; production verified configured owner, all 12 asset bytes and MIME types, CSP, cross-origin denial, unchanged namespace and bindings, and no schedules. Asset upload parts must use the actual MIME (JavaScript, HTML, CSS, fonts or text); verify decoded response content types as well as bytes. No production credential change or AI call was made.
+
+## V5 — Facebook Page publishing and connected insights
+First working native integration; no cron, new Worker, R2, paid API service,
+ad actions or other Scholars infrastructure. Meta schedules approved text/link
+posts directly through Graph API v27.0. The app does not automate personal
+Facebook profiles or existing WhatsApp groups. Instagram and other platforms
+are not represented as connected.
+
+- Official references (checked Dec 26, 2026):
+  https://developers.facebook.com/documentation/pages-api/posts
+  https://developers.facebook.com/docs/graph-api/reference/page/feed/
+  https://developers.facebook.com/docs/graph-api/reference/insights
+  https://developers.facebook.com/docs/graph-api/guides/explorer/
+  https://developers.facebook.com/documentation/instagram-platform/content-publishing
+  https://developers.facebook.com/documentation/business-messaging/whatsapp/groups/
+- Owner connects a Page access token for an owned/managed Page using the
+  authenticated Publishing screen; no secrets through chat, source control
+  or browser-local storage. Meta validates Page identity before saving; the
+  connection is not proof of all publishing and analytics permissions. Tokens
+  are encrypted with AES-256-GCM and per-record associated data using a
+  domain-separated key derived from the existing protected session secret.
+  Reconnection rotates stored token; disconnect deletes it and cached
+  analytics, but **does not cancel native Facebook-scheduled posts**.
+- Page publishing requires appropriate Meta app registration/access and
+  CREATE_CONTENT task; read_insights and the Page read permissions qualify
+  analytics. App Review may be required for advanced access. The integration
+  cannot create a Meta developer app or promise Page permission approval.
+- Selected approved draft, exact Page, time and explicit confirmation required
+  in UI; server validates brand, destination and content and independently
+  reserves one unique record per brand/draft before calling Meta. Native
+  scheduling range guarded to 11 minutes–29 days. Max ten submission attempts
+  daily; duplicate, concurrent and uncertain results cannot retry the same
+  draft. User must verify any uncertain delivery in Business Suite. No live
+  publishing tests without owner choosing and confirming actual content.
+- A returned Post ID is accepted only, and verified publication state is
+  read back separately. Exact schedule time is checked; status is refreshed
+  when Publishing opens or when Refresh status is pressed. Native scheduled
+  posts can be managed/cancelled in Meta Business Suite. Published jobs with a
+  matching caption fingerprint and Meta-created date mark the corresponding
+  approved local Facebook draft as posted. Other local manual metrics remain
+  separate.
+- Connected insights automatically load the latest five published Page posts
+  (including posts outside Content OS) and lifetime views/unique viewers,
+  reactions, comment and share counts where authorized. Null and unavailable
+  are represented as em dashes, not zero. 15-minute shared cache; stale cache
+  labeled if provider unavailable. No automated sign-up attribution or claimed
+  causal correlation. No polling or cron. Data is protected by owner session.
+- Adds only social_account, social_job, social_analytics tables and an index
+  via CREATE IF NOT EXISTS in the existing SQLite DO. No change to
+  credentials, recovery, current AI daily limit or namespace.
+- `CHROMIUM_PATH=/path/to/chromium node cloudflare/social-test.mjs` runs
+  native local workerd/SQLite against an entirely synthetic Graph responder,
+  with real browser UI flow, duplicate/concurrency, failure, missing metric,
+  expiration/permission and cap scenarios. No real Meta credentials, pages,
+  posts, ads or API calls used during automated qualification.

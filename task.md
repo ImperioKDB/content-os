@@ -31,3 +31,13 @@
 - [x] 25 Node tests, native DO claim/recovery races, replay and quota checks, real Chromium mobile daily workflow (mocked AI) and four recovery widths.
 - [x] Released to isolated existing Worker version b8bd0cd2-a401-4c27-bd21-a37e66d18530; 12 exact live assets with correct MIME and CSP, 100% traffic, existing namespace/bindings and account setup preserved. Three cross-origin requests denied; no live password changes or inference tests.
 - [ ] Owner saves recovery code privately while current passphrase is known.
+
+## V5 — Native Facebook publishing & insights
+- [x] Verify current official Meta Pages, Insights, Instagram and WhatsApp API requirements.
+- [x] Protected one-Page-per-brand connection; encrypted token; user-visible verified Page identity; no tokens in browser backup or AI.
+- [x] Native scheduled text/link publish and publish-now, explicit approval, durable duplicate guard, bounded daily attempts, no ambiguous retries, Meta status readback.
+- [x] Real Graph API insights adapter with recent posts, null-safe metrics, 15-minute cache; automatic read on opening publishing page, no cron or ads.
+- [x] Native SQLite/workerd simulated provider checks and real 390px browser approved draft → publish → verified local status & insights; widths 320/390/1024/1440.
+- [ ] Deploy on existing Content OS Worker after regression and asset verification; no real posts or Meta requests without owner connection.
+- [ ] Bright connects a managed Facebook Page to qualify real access and approves first actual post.
+- [ ] Instagram professional media pipeline, other channel adapters and deeper attribution analytics after Meta connection is qualified.
