@@ -3,7 +3,7 @@ import {readFile} from "node:fs/promises";
 import {resolve,extname} from "node:path";
 import session from "../api/session.mjs";
 import ai from "../api/ai.mjs";
-const root=resolve("public"),types={".html":"text/html; charset=utf-8",".css":"text/css; charset=utf-8",".mjs":"text/javascript; charset=utf-8"};
+const root=resolve("public"),types={".html":"text/html; charset=utf-8",".css":"text/css; charset=utf-8",".mjs":"text/javascript; charset=utf-8",".woff2":"font/woff2",".txt":"text/plain; charset=utf-8"};
 http.createServer(async(req,res)=>{
  try{const url=new URL(req.url,"http://"+req.headers.host);
  if(url.pathname==="/api/session"||url.pathname==="/api/ai"){

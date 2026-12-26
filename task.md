@@ -9,3 +9,10 @@
 - [ ] Confirm host plan eligibility and dedicated unbilled AI/Redis credentials; real hosted two-draft qualification.
 - [x] Loopback HTTP readback: home 200, unconfigured AI status disabled, unauthorized POST 401. No provider calls.
 - [x] New private repository created in ImperioKDB, main initialized. Git data upload pending.
+
+## V3 — Imperio / Sentry-inspired design
+- [x] Private GitHub repository created; Bright imported it into Vercel. Live V2 homepage and disabled session endpoint verified.
+- [x] Use Imperio Labs' actual plum, paper, violet and acid palette and Bricolage Grotesque/Rubik type; self-host licensed Latin fonts.
+- [x] Better hierarchy, real calendar count chart, filterable pipeline metrics, content list, mobile settings, and responsive composer; no changes to storage or provider authorization.
+- [x] Desktop and mobile Chromium qualification at 1440, 1024, 390, 320px; save/reload, filters, calendar, brands, analytics, settings and unavailable AI fallback.
+- [ ] Real AI activation remains pending dedicated free-tier configuration.
