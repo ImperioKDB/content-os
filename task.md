@@ -1,0 +1,11 @@
+# Content OS V2
+- [x] Preserve V1 private Site and its local data; standalone source copies the portable project.
+- [x] Vercel output and Node function configuration; no framework or dependency changes.
+- [x] Real Gemini 3.5 Flash-Lite REST adapter with bounded structured output, no tools or automatic retries.
+- [x] Owner-session gate, same-origin guard, server-only secrets, atomic Redis per-day cap, fail-closed missing config.
+- [x] In-app Generate with AI, unlock and progress, safe fallback templates, preserve edited drafts and manual review.
+- [x] 25 cloud tests and syntax/build checks. Provider mocked, not accessed.
+- [ ] Private GitHub repo creation/push and Vercel account connection.
+- [ ] Confirm host plan eligibility and dedicated unbilled AI/Redis credentials; real hosted two-draft qualification.
+- [x] Loopback HTTP readback: home 200, unconfigured AI status disabled, unauthorized POST 401. No provider calls.
+- [x] New private repository created in ImperioKDB, main initialized. Git data upload pending.
